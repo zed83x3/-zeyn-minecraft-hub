@@ -1,5 +1,5 @@
 // Change this to your Worker address (no slash at the end). Never put passwords here.
-const API_URL = "https://zeyn-hub-api.YOUR-SUBDOMAIN.workers.dev";
+const API_URL = "https://zeyn-hub-api.zeynnsyr.workers.dev";
 let token = sessionStorage.getItem("token") || "";
 const $ = (id) => document.getElementById(id);
 let mods = [];
@@ -18,7 +18,6 @@ const asList = (value) => String(value || "").split(",").map((v) => v.trim()).fi
 function makeCard(mod) {
   const card = el("article", "card");
 
-  // Thumbnail, with a pixel block fallback if the image is missing or broken
   const thumb = el("div", "thumb");
   const letter = mod.name.charAt(0).toUpperCase();
   if (mod.thumbnail) {
