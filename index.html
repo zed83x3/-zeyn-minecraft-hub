@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zeyn Minecraft Download Hub</title>
+  <meta name="description" content="Mods and texture packs, picked by Zeyn.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>Zeyn Minecraft Download Hub</h1>
+    <p>Mods and texture packs, picked by Zeyn.</p>
+    <a href="https://www.tiktok.com/@zedd_ricc1" target="_blank" rel="noopener">TikTok: @zedd_ricc1</a>
+  </div></header>
+
+  <main class="wrap">
+    <div class="row" id="adminBar" hidden>
+      <button type="button" id="addButton">Add download</button>
+      <button type="button" id="logoutButton">Log out</button>
+    </div>
+    <input type="search" id="search" placeholder="Search name, version or loader" aria-label="Search downloads">
+    <div id="filters" role="group" aria-label="Categories"></div>
+    <p id="status" role="status">Loading downloads…</p>
+    <section id="featuredSection" hidden><h2>Featured mods</h2><div class="grid" id="featured"></div></section>
+    <section id="listSection" hidden><h2 id="listTitle">Latest uploads</h2><div class="grid" id="list"></div></section>
+  </main>
+
+  <footer class="wrap">
+    <p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
+    <button type="button" class="link" id="loginLink">Owner login</button>
+  </footer>
+
+  <dialog id="loginDialog">
+    <form id="loginForm">
+      <h2>Owner login</h2>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <p id="loginMessage" role="alert"></p>
+      <div class="row"><button>Log in</button><button formmethod="dialog" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="editDialog">
+    <form id="editForm">
+      <h2>Download details</h2>
+      <label>Name <input name="name" required maxlength="100"></label>
+      <label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <label>Category <input name="category" placeholder="Performance, Texture Packs"></label>
+      <label>Editions <input name="editions" placeholder="Java, Bedrock"></label>
+      <label>Loaders <input name="loaders" placeholder="Fabric, Forge, NeoForge"></label>
+      <label>Minecraft versions <input name="versions" placeholder="26.1, 26.2"></label>
+      <label>Download link (https) <input name="downloadUrl" type="url"></label>
+      <label>Or upload a file <input type="file" id="modFile" accept=".jar,.zip,.mcpack,.mcaddon"></label>
+      <label>Thumbnail link (https) <input name="thumbnail" type="url"></label>
+      <label>Or upload a thumbnail <input type="file" id="imageFile" accept=".png,.jpg,.jpeg,.webp"></label>
+      <label><input type="checkbox" name="featured"> Featured</label>
+      <p id="editMessage" role="alert"></p>
+      <div class="row"><button id="saveButton">Save</button><button formmethod="dialog" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
